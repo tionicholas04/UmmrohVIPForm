@@ -36,7 +36,7 @@ const hotelData = {
 };
 const transportData = [
   ["GMC Yukon","Kapasitas hingga 6 orang","vehicle_1.jpg"],
-  ["Mercedes-Benz","Kapasitas 2 orang","vehicle_2.jpg"],
+  ["Toyota Camry","Kapasitas 4 orang","vehicle_2.jpg"],
   ["Hyundai Staria","Kapasitas hingga 6 orang","vehicle_3.jpg"],
   ["Toyota Hiace","Kapasitas 6–12 orang","vehicle_4.jpg"],
   ["Bus","Kapasitas 10–45 orang","vehicle_5.jpg"]
@@ -157,5 +157,5 @@ form.addEventListener('submit', e => {
     `Add On: ${addons.length ? addons.join(', ') : 'Tidak ada'}`, `Catatan: ${value('catatan')}`,'',
     'Mohon dibantu konsultasi dan estimasi harga. Terima kasih.'
   ].join('\n');
-  window.open(`https://wa.me/628137980747?text=${encodeURIComponent(message)}`, '_blank');
+  window.open(`https://wa.me/6281932383449?text=${encodeURIComponent(message)}`, '_blank');
 });
