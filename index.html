@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075b4d">
+  <title>UmrohVIP | Konsultasi Perjalanan Umroh</title>
+  <meta name="description" content="Rencanakan perjalanan umroh keluarga bersama UmrohVIP. Sampaikan kebutuhan perjalanan dan konsultasikan pilihan Anda dengan tim kami.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-pattern"></div>
+  <header class="site-header">
+    <a class="brand" href="#">
+      <span class="brand-mark"><i></i><b></b><em></em></span>
+      <span><strong>umrohvip</strong><small>TOUR &amp; TRAVEL</small></span>
+    </a>
+    <div class="header-tagline">Perjalanan keluarga, direncanakan dengan baik</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">UMROH FAMILY VIP</div>
+      <h1>Rencanakan Perjalanan Umroh Anda</h1>
+      <p>Lengkapi kebutuhan perjalanan keluarga. Tim kami akan menghubungi Anda untuk konsultasi dan penawaran.</p>
+    </section>
+
+    <div class="form-layout">
+      <form id="bookingForm" class="booking-form">
+        <div class="form-heading">
+          <div><span class="section-overline">FORMULIR KONSULTASI</span><h2>Formulir Perjalanan</h2></div>
+          <div class="step-indicator"><strong id="progressText">01</strong><span> / 05</span></div>
+        </div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+
+        <section class="form-step active" data-step="1">
+          <div class="step-title"><span>01</span><div><h3>Data Jamaah</h3><p>Data kontak, jumlah jamaah, dan tanggal perjalanan.</p></div></div>
+          <div class="field-grid">
+            <label class="field full">Nama / perusahaan / travel <b>*</b><input name="nama" required placeholder="Masukkan nama Anda"></label>
+            <label class="field">Nomor WhatsApp <b>*</b><input name="telepon" required type="tel" placeholder="08xxxxxxxxxx"></label>
+            <label class="field">Email<input name="email" type="email" placeholder="nama@email.com"></label>
+            <label class="field">Jumlah jamaah (Pax) <b>*</b><input name="pax" required type="number" min="1" value="2"></label>
+            <label class="field">Jumlah anak (opsional)<input name="anak" type="number" min="0" value="0"></label>
+          </div>
+          <div class="field-grid date-grid">
+            <label class="field">Tanggal keberangkatan <b>*</b><input name="berangkat" type="date" required></label>
+            <label class="field">Tanggal kepulangan <b>*</b><input name="pulang" type="date" required></label>
+          </div>
+          <div class="field-grid">
+            <label class="field">Durasi perjalanan (hari)<input name="durasi" type="number" min="1" placeholder="Contoh: 9"></label>
+            <label class="field">Preferensi keberangkatan
+              <select name="fleksibilitas"><option value="Sesuai tanggal pilihan">Sesuai tanggal pilihan</option><option value="Fleksibel">Fleksibel / menyesuaikan</option></select>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-step" data-step="2">
+          <div class="step-title"><span>02</span><div><h3>Penerbangan</h3><p>Tentukan maskapai dan kelas penerbangan.</p></div></div>
+          <p class="group-label">PILIH MASKAPAI</p>
+          <div class="choice-grid two">
+            <label class="choice-card airline"><input type="radio" name="maskapai" value="Garuda Indonesia"><span class="choice-check"></span><img class="airline-logo" src="assets/airlines/garuda.png" alt="Garuda Indonesia"><strong>Garuda Indonesia</strong><small>Penerbangan terkoordinasi</small></label>
+            <label class="choice-card airline"><input type="radio" name="maskapai" value="Saudia Airlines"><span class="choice-check"></span><img class="airline-logo" src="assets/airlines/saudia.jpg" alt="Saudia Airlines"><strong>Saudia Airlines</strong><small>Penerbangan terkoordinasi</small></label>
+          </div>
+          <p class="group-label">PILIHAN KELAS</p>
+          <div class="choice-grid two compact">
+            <label class="choice-card"><input type="radio" name="kelas" value="Ekonomi"><span class="choice-check"></span><strong>Ekonomi</strong></label>
+            <label class="choice-card"><input type="radio" name="kelas" value="Bisnis"><span class="choice-check"></span><strong>Bisnis</strong></label>
+          </div>
+          <div class="info-strip"><span></span><p>Informasi bagasi, hidangan, dan jadwal penerbangan mengikuti ketentuan paket serta konfirmasi maskapai.</p></div>
+        </section>
+
+        <section class="form-step" data-step="3">
+          <div class="step-title"><span>03</span><div><h3>Hotel Makkah</h3><p>Pilih hotel yang ingin dipertimbangkan. Anda dapat memilih lebih dari satu.</p></div></div>
+          <div class="field">
+            <span class="group-label">AREA HOTEL MAKKAH</span>
+            <div class="choice-grid two compact">
+              <label class="choice-card"><input type="radio" name="makkahRing" value="Makkah Ring 1" checked><span class="choice-check"></span><strong>Ring 1</strong><small>Dekat Masjidil Haram</small></label>
+              <label class="choice-card"><input type="radio" name="makkahRing" value="Makkah Ring 2"><span class="choice-check"></span><strong>Ring 2</strong><small>Alternatif area hotel</small></label>
+            </div>
+          </div>
+          <div id="makkahHotels" class="hotel-grid"></div>
+          <div class="field-grid">
+            <label class="field">Tipe kamar Makkah<select name="makkahRoom"><option>Double</option><option>Triple</option><option>Quad</option><option>Suites</option></select></label>
+            <label class="field">Jumlah kamar Makkah<input name="makkahRooms" type="number" min="1" value="1"></label>
+          </div>
+          <div class="info-strip"><span></span><p>View Ka'bah, ketersediaan kamar, dan detail fasilitas akan dikonfirmasi kembali oleh tim.</p></div>
+        </section>
+
+        <section class="form-step" data-step="4">
+          <div class="step-title"><span>04</span><div><h3>Hotel Madinah</h3><p>Pilih hotel yang ingin dipertimbangkan. Anda dapat memilih lebih dari satu.</p></div></div>
+          <div class="field">
+            <span class="group-label">AREA HOTEL MADINAH</span>
+            <div class="choice-grid two compact">
+              <label class="choice-card"><input type="radio" name="madinahRing" value="Madinah Ring 1" checked><span class="choice-check"></span><strong>Ring 1</strong><small>Dekat Masjid Nabawi</small></label>
+              <label class="choice-card"><input type="radio" name="madinahRing" value="Madinah Ring 2"><span class="choice-check"></span><strong>Ring 2</strong><small>Alternatif area hotel</small></label>
+            </div>
+          </div>
+          <div id="madinahHotels" class="hotel-grid"></div>
+          <div class="field-grid">
+            <label class="field">Tipe kamar Madinah<select name="madinahRoom"><option>Double</option><option>Triple</option><option>Quad</option><option>Suites</option></select></label>
+            <label class="field">Jumlah kamar Madinah<input name="madinahRooms" type="number" min="1" value="1"></label>
+          </div>
+        </section>
+
+        <section class="form-step" data-step="5">
+          <div class="step-title"><span>05</span><div><h3>Layanan &amp; Add On</h3><p>Pilih transportasi dan layanan tambahan bila diperlukan.</p></div></div>
+          <p class="group-label">TRANSPORTASI · DAPAT MEMILIH LEBIH DARI SATU</p>
+          <div id="transportChoices" class="transport-grid"></div>
+          <p class="group-label">ADD ON · LAYANAN TAMBAHAN</p>
+          <div class="addon-list">
+            <label class="addon-item"><input type="checkbox" name="addon" value="Berkuda di Madinah"><img src="assets/addons/berkuda.jpg" alt="Berkuda di Madinah"><span class="fake-check">✓</span><span><strong>Berkuda di Madinah</strong><small>Pengalaman berkuda di area gurun Madinah.</small></span></label>
+            <label class="addon-item"><input type="checkbox" name="addon" value="City Tour Thoif"><img src="assets/addons/thoif.jpg" alt="City Tour Thaif"><span class="fake-check">✓</span><span><strong>City Tour Thoif</strong><small>Kota pegunungan, kebun mawar, dan pasar buah Thaif.</small></span></label>
+            <label class="addon-item"><input type="checkbox" name="addon" value="Tour Al-Ula"><img src="assets/addons/al-ula.jpg" alt="Al-Ula"><span class="fake-check">✓</span><span><strong>Tour Al-Ula</strong><small>Lembah batu dan situs bersejarah Hegra.</small></span></label>
+            <label class="addon-item"><input type="checkbox" name="addon" value="Tour Turki (4 days)"><img src="assets/addons/turki.jpg" alt="Turki"><span class="fake-check">✓</span><span><strong>Tour Turki (4 days)</strong><small>Istanbul dan Cappadocia; alternatif Bursa (+1 hari).</small></span></label>
+            <label class="addon-item"><input type="checkbox" name="addon" value="Tour Jordania (4 Days)"><img src="assets/addons/jordania.jpg" alt="Jordania"><span class="fake-check">✓</span><span><strong>Tour Jordania (4 Days)</strong><small>Petra dan Laut Mati.</small></span></label>
+          </div>
+          <div class="field">
+            <label class="field">Catatan / permintaan khusus<textarea name="catatan" rows="4" placeholder="Contoh: kebutuhan lansia, kamar berdekatan, preferensi makan, atau permintaan lainnya..."></textarea></label>
+          </div>
+          <div class="summary-box"><div class="summary-head"><span></span><strong>Ringkasan pilihan Anda</strong></div><div id="summaryContent">Ringkasan akan tampil setelah Anda mengisi pilihan.</div></div>
+          <label class="consent"><input type="checkbox" required name="consent"><span>Saya menyetujui bahwa pilihan ini merupakan permintaan konsultasi dan estimasi, bukan konfirmasi pemesanan final.</span></label>
+        </section>
+
+        <div class="form-actions">
+          <button type="button" id="prevBtn" class="btn btn-light" disabled>← Kembali</button>
+          <button type="button" id="nextBtn" class="btn btn-primary">Lanjutkan <span>→</span></button>
+          <button type="submit" id="submitBtn" class="btn btn-primary" hidden>Kirim via WhatsApp <span>↗</span></button>
+        </div>
+        <p class="form-footnote">Setelah dikirim, tim UmrohVIP akan menghubungi Anda untuk konfirmasi kebutuhan dan estimasi biaya.</p>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <strong>UMROHVIP</strong>
+    <div class="footer-contact">umrohfamilyvip@gmail.com <span>·</span> +62 813-7980-747 <span>·</span> @umrohfamily.vip</div>
+    <small>Konsultasi perjalanan umroh keluarga</small>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
